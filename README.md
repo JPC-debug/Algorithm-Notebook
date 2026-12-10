@@ -17,8 +17,8 @@
 | 序号 | 目录 | 学习内容 |
 | --- | --- | --- |
 | 01 | 01-Basic | 基础算法、排序、二分查找、前缀和 |
-| 02 | 02-Array | 数组、双指针、滑动窗口 |
-| 03 | 03-LinkedList | 链表、链表反转、快慢指针 |
+| 02 | 02-Array | 数组、顺序表、双指针、滑动窗口 |
+| 03 | 03-LinkedList | 单链表、循环链表、双向循环链表 |
 | 04 | 04-Stack-Queue | 栈、队列、单调栈、单调队列 |
 | 05 | 05-Tree | 二叉树、搜索树、树的遍历 |
 | 06 | 06-Graph | 邻接矩阵、邻接表、DFS、BFS、最短路径 |
@@ -50,6 +50,18 @@
 - 持续维护仓库，不断完善已有内容。
 
 ## 五、更新日志
+### 2026-12-10
+
+完成线性表相关数据结构的学习，新增以下代码模板：
+
+| 代码模板 | 主要内容 |
+| --- | --- |
+| [SeqList.cpp](02-Array/SeqList.cpp) | 顺序表的初始化、增删查改 |
+| [SinglyLinkedList.cpp](03-LinkedList/SinglyLinkedList.cpp) | 单链表、头插法、尾插法、增删查改 |
+| [CircularLinkedList.cpp](03-LinkedList/CircularLinkedList.cpp) | 循环链表的建立及基本操作 |
+| [DoublyCircularLinkedList.cpp](03-LinkedList/DoublyCircularLinkedList.cpp) | 双向循环链表、双向遍历、两端增删 |
+
+所有模板均包含核心代码、中文注释、时间复杂度分析、测试示例及常见易错点。
 
 ### 2026-12-07
 
