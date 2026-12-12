@@ -19,10 +19,10 @@
 | 01 | 01-Basic | 基础算法、排序、二分查找、前缀和 |
 | 02 | 02-Array | 数组、顺序表、双指针、滑动窗口 |
 | 03 | 03-LinkedList | 单链表、循环链表、双向循环链表 |
-| 04 | 04-Stack-Queue | 栈、队列、单调栈、单调队列 |
+| 04 | 04-Stack-Queue | 顺序栈、链式栈、表达式求值、汉诺塔、循环队列、链式队列、优先级队列、双端队列 |
 | 05 | 05-Tree | 二叉树、搜索树、树的遍历 |
 | 06 | 06-Graph | 邻接矩阵、邻接表、DFS、BFS、最短路径 |
-| 07 | 07-Backtracking | 回溯算法、排列、组合、子集 |
+| 07 | 07-Backtracking | 回溯算法、迷宫搜索、排列、组合、子集 |
 | 08 | 08-DynamicProgramming | 动态规划、背包问题 |
 | 09 | 09-Greedy | 贪心算法 |
 
@@ -62,6 +62,34 @@
 | [DoublyCircularLinkedList.cpp](03-LinkedList/DoublyCircularLinkedList.cpp) | 双向循环链表、双向遍历、两端增删 |
 
 所有模板均包含核心代码、中文注释、时间复杂度分析、测试示例及常见易错点。
+
+### 2026-12-12
+
+完成第3章栈和队列的学习，新增以下代码模板：
+
+| 代码模板 | 主要内容 |
+| --- | --- |
+| [SeqStack.cpp](04-Stack-Queue/SeqStack.cpp) | 顺序栈的基本操作 |
+| [LinkedStack.cpp](04-Stack-Queue/LinkedStack.cpp) | 链式栈的基本操作 |
+| [Expression.cpp](04-Stack-Queue/Expression.cpp) | 中缀转后缀、前缀求值、后缀求值、双栈求值 |
+| [Hanoi.cpp](04-Stack-Queue/Hanoi.cpp) | 汉诺塔的递归与非递归实现 |
+| [CircularQueue.cpp](04-Stack-Queue/CircularQueue.cpp) | 循环队列、判空判满、长度计算 |
+| [LinkedQueue.cpp](04-Stack-Queue/LinkedQueue.cpp) | 链式队列的基本操作 |
+| [PriorityQueue.cpp](04-Stack-Queue/PriorityQueue.cpp) | 基于有序数组的优先级队列 |
+| [Deque.cpp](04-Stack-Queue/Deque.cpp) | 基于循环数组的双端队列 |
+| [MazeDFS.cpp](07-Backtracking/MazeDFS.cpp) | 迷宫搜索、递归DFS与显式栈实现 |
+
+本次重点学习：
+
+- 栈与队列的顺序存储和链式存储。
+- 表达式转换与求值。
+- 递归调用栈及递归转非递归。
+- DFS搜索与回溯算法。
+- 循环队列的取模运算。
+- C++ STL中的stack、queue、priority_queue和deque。
+
+所有新增模板均包含必要的中文注释、复杂度分析、测试示例及常见易错点。
+
 
 ### 2026-12-07
 
