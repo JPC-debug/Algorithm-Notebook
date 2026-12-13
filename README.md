@@ -91,6 +91,25 @@
 所有新增模板均包含必要的中文注释、复杂度分析、测试示例及常见易错点。
 
 
+### 2026-12-13
+
+完成第4章「数组、串与广义表」的学习，新增以下代码模板：
+
+| 代码模板 | 主要内容 |
+| --- | --- |
+| [CompressedMatrix.cpp](02-Array/CompressedMatrix.cpp) | 对称矩阵、三对角矩阵的压缩存储 |
+| [SparseMatrix.cpp](02-Array/SparseMatrix.cpp) | 三元组表、普通转置、快速转置、矩阵加法 |
+| [StringMatching.cpp](02-Array/StringMatching.cpp) | BF算法、next数组计算、KMP算法 |
+| [GeneralizedList.cpp](03-LinkedList/GeneralizedList.cpp) | 广义表的建立、遍历、复制、比较、删除及释放 |
+
+本次重点学习：
+
+- 多维数组的存储地址计算
+- 特殊矩阵的压缩存储
+- 稀疏矩阵的快速转置算法
+- 字符串模式匹配与KMP算法
+- 广义表的链式存储与递归算法
+
 ### 2026-12-07
 
 - 创建 Algorithm-Notebook 仓库。
