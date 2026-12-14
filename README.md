@@ -110,6 +110,31 @@
 - 字符串模式匹配与KMP算法
 - 广义表的链式存储与递归算法
 
+
+### 2026-12-14
+### 第5章 树与二叉树
+- 树与二叉树的基本概念及性质
+- 二叉树的顺序存储与链式存储
+- 二叉树的递归与非递归遍历
+- 根据遍历序列重建二叉树
+- 卡特兰数
+- 线索二叉树
+- 树与森林的存储、转换和遍历
+- 大根堆与小根堆
+- 哈夫曼树与哈夫曼编码
+
+
+| 文件 | 主要内容 |
+| --- | --- |
+| [BuildTree.cpp](05-Tree/BuildTree.cpp) | 二叉树的建立 |
+| [BinaryTreeStorage.cpp](05-Tree/BinaryTreeStorage.cpp) | 二叉树的存储结构 |
+| [BinaryTree.cpp](05-Tree/BinaryTree.cpp) | 递归遍历及基本操作 |
+| [BinaryTreeIterative.cpp](05-Tree/BinaryTreeIterative.cpp) | 非递归遍历及括号建树 |
+| [ThreadedBinaryTree.cpp](05-Tree/ThreadedBinaryTree.cpp) | 线索二叉树及基本操作 |
+| [GeneralTree.cpp](05-Tree/GeneralTree.cpp) | 普通树与森林 |
+| [Heap.cpp](05-Tree/Heap.cpp) | 大根堆、小根堆及STL优先级队列 |
+
+
 ### 2026-12-07
 
 - 创建 Algorithm-Notebook 仓库。
