@@ -12,18 +12,20 @@
 using namespace std;
 
 // ==================== 1. 冒泡排序 ====================
-// 从右向左冒泡，每趟将未排序区间的最小值移到左端。
+// 从左向右冒泡，每趟将最大值移动到右端
 void BubbleSort(int a[], int n) {
     for (int i = 1; i < n; ++i) {
         bool exchange = false;
-        for (int j = n - 1; j >= i; --j) {
-            // 仅在严格逆序时交换，保持稳定性。
-            if (a[j - 1] > a[j]) {
-                swap(a[j - 1], a[j]);
+
+        // 右端已有 i-1 个元素确定最终位置
+        for (int j = 0; j < n - i; ++j) {
+            if (a[j] > a[j + 1]) {
+                swap(a[j], a[j + 1]);
                 exchange = true;
             }
         }
-        // 本趟没有交换，整个数组已经有序。
+
+        // 本趟没有交换，提前结束排序
         if (!exchange) break;
     }
 }
