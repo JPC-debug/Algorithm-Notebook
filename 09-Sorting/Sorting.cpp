@@ -151,7 +151,7 @@ void SelectSort(int a[], int n) {
 // 最大堆向下调整。n为当前堆大小，i为调整起点。
 void siftDown(int a[], int n, int i) {
     // i < n/2等价于当前节点存在左孩子。
-    while (i < n / 2) {
+    while (2*i + 1 < n) {
         int j = 2 * i + 1;
 
         // 存在右孩子且右孩子更大时，选择右孩子。
@@ -210,7 +210,7 @@ void MergeSort(int a[], int temp[], int left, int right) {
     Merge(a, temp, left, mid, right);
 }
 
-// 便捷调用版本：只需传入数组与长度，内部一次性分配辅助数组。
+// 便捷调用版本：只需传入数组与长度，内部一次性分配辅助数组.函数重载
 void MergeSort(int a[], int n) {
     if (n <= 1) return;
     vector<int> temp(n);
@@ -225,7 +225,7 @@ void RadixSort(vector<int>& a) {
     if (any_of(a.begin(), a.end(), [](int x) { return x < 0; }))
         throw invalid_argument("RadixSort requires nonnegative integers");
 
-    int maxVal = *max_element(a.begin(), a.end());
+    int maxVal = *max_element(a.begin(), a.end());// 找到最大值，确定最高位数，需要头文件algorithm
 
     // long long避免处理INT_MAX时，place乘10出现int溢出。
     for (long long place = 1; maxVal / place > 0; place *= 10) {
