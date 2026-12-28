@@ -275,6 +275,41 @@ void BucketSort(vector<int>& a) {
     }
 }
 
+
+// ==================== 三路划分（荷兰国旗算法） ====================
+// 将数组按照基准值 pivot 划分为：小于、等于、大于三个区间。
+// 时间复杂度：O(n)，空间复杂度：O(1)，不稳定。
+void Partition3(int a[], int n, int pivot = 0) {
+    int k = 0;      // 小于 pivot 的区间右边界（不包含）
+    int j = 0;      // 当前待检查元素的下标
+    int h = n - 1;  // 大于 pivot 的区间左边界（不包含）
+
+    // [0, k-1]：小于 pivot
+    // [k, j-1]：等于 pivot
+    // [j, h]：尚未检查
+    // [h+1, n-1]：大于 pivot
+
+    while (j <= h) {
+        if (a[j] < pivot) {
+            // 扩大小于区间
+            swap(a[j], a[k]);
+            ++k;
+            ++j;
+        }
+        else if (a[j] == pivot) {
+            // 扩大等于区间
+            ++j;
+        }
+        else {
+            // 扩大大于区间
+            swap(a[j], a[h]);
+            --h;
+
+            // 易错点：交换过来的元素尚未检查，不能执行 ++j。
+        }
+    }
+}
+
 // ==================== 可选自测 ====================
 // 仅在定义SORTING_SELF_TEST时编译main，不影响日常复用。
 #ifdef SORTING_SELF_TEST
