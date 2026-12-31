@@ -28,53 +28,34 @@ struct TreeNode {
 // data保存结点数据，parent保存双亲下标
 // parent[i] == -1表示该结点是根
 // 前提：双亲数组合法，与data长度相同
-TreeNode* buildForest(
-    const string& data,
-    const vector<int>& parent
-) {
-    int n = static_cast<int>(data.size());
-
+TreeNode* buildForest(const string& data,
+                      const vector<int>& parent) {
+    int n = data.size();
     vector<TreeNode*> nodes(n);
 
-    // tails[i]记录结点i的最后一个孩子
-    vector<TreeNode*> tails(n, nullptr);
+    // 创建所有节点
+    for (int i = 0; i < n; i++)
+        nodes[i] = new TreeNode(data[i]);
 
     TreeNode* root = nullptr;
-    TreeNode* rootTail = nullptr;
 
-    // 先创建所有结点
-    for (int i = 0; i < n; i++) {
-        nodes[i] = new TreeNode(data[i]);
-    }
-
-    // 根据双亲关系连接结点
-    for (int i = 0; i < n; i++) {
-        int k = parent[i];
-
-        // 当前结点是森林中的一棵树的根
-        if (k == -1) {
-            if (root == nullptr) {
-                root = nodes[i];
-            } else {
-                rootTail->nextSibling = nodes[i];
-            }
-
-            rootTail = nodes[i];
+    // 逆序遍历，采用头插法连接兄弟节点
+    for (int i = n - 1; i >= 0; i--) {
+        if (parent[i] == -1) {
+            // 将根节点连接到森林
+            nodes[i]->nextSibling = root;
+            root = nodes[i];
         } else {
-            // 当前结点是nodes[k]的孩子
-            if (nodes[k]->firstChild == nullptr) {
-                nodes[k]->firstChild = nodes[i];
-            } else {
-                // 接到原有孩子链的末尾
-                tails[k]->nextSibling = nodes[i];
-            }
-
-            tails[k] = nodes[i];
+            // 将当前节点插到父节点的孩子链表头部
+            TreeNode* p = nodes[parent[i]];
+            nodes[i]->nextSibling = p->firstChild;
+            p->firstChild = nodes[i];
         }
     }
 
     return root;
 }
+     
 
 // ==================== 3. 树的先根遍历 ====================
 
@@ -91,7 +72,7 @@ void preOrder(TreeNode* p) {
     }
 }
 
-// ==================== 4. 树的后根遍历 ====================
+// ==================== 4. 树的后根遍历 ====================等于二叉树的中序遍历
 
 void postOrder(TreeNode* p) {
     if (p == nullptr) return;
