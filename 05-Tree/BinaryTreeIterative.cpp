@@ -113,6 +113,34 @@ void postOrder(TreeNode* root) {
     }
 }
 
+void postOrder(TreeNode* root) {//这个好记，双栈法。
+    if (root == nullptr)
+        return;
+
+    stack<TreeNode*> s1, s2;
+    s1.push(root);
+
+    while (!s1.empty()) {
+        TreeNode* p = s1.top();
+        s1.pop();
+
+        s2.push(p);
+
+        // 左孩子先入栈，右孩子后入栈
+        if (p->left != nullptr)
+            s1.push(p->left);
+
+        if (p->right != nullptr)
+            s1.push(p->right);
+    }
+
+    // 逆序输出
+    while (!s2.empty()) {
+        cout << s2.top()->data << " ";
+        s2.pop();
+    }
+}
+
 // ==================== 5. 层序遍历 ====================
 
 void levelOrder(TreeNode* root) {
